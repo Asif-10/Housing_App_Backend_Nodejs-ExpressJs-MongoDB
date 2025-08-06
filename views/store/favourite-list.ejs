@@ -1,0 +1,96 @@
+<%- include('../partials/head')%>
+
+<style>
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f2f4f8;
+    margin: 0;
+    padding: 30px;
+  }
+
+  h1 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 40px;
+  }
+
+  .favourite-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 700px;
+    line-height: 1.6;
+  }
+
+  .favourite-card img {
+    width: 100%;
+    max-height: 300px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-top: 10px;
+  }
+
+  .favourite-card h2 {
+    margin-top: 0;
+    color: #34495e;
+  }
+
+  .home-info p {
+    margin: 5px 0;
+    color: #555;
+  }
+
+  .home-actions {
+    margin-top: 20px;
+  }
+
+  .home-actions button {
+    padding: 10px 16px;
+    background-color: #e74c3c;
+    color: #fff;
+    font-size: 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+
+  .home-actions button:hover {
+    background-color: #c0392b;
+  }
+
+  .home-actions form {
+    display: inline;
+  }
+</style>
+</head>
+<body>
+  <%- include('../partials/nav')%>
+
+  <h1>Welcome to AirBNB!</h1>
+  <h1>Here Are Your Favourite Homes</h1>
+
+  <% favouriteHomes.map((e) => { %>
+    <div class="favourite-card">
+      <h2><%= e.houseName %></h2>
+      <div class="home-info">
+        <p><strong>Price:</strong> $<%= e.price %></p>
+        <p><strong>Rating:</strong> <%= e.rating %> ⭐</p>
+        <p><strong>Location:</strong> <%= e.location %></p>
+      </div>
+
+      <% if (e.photo) { %>
+        <img src="<%= e.photo %>" alt="Home Image">
+      <% } %>
+
+      <div class="home-actions">
+        <form action="/favourites/delete/<%= e._id %>" method="post">
+          <button type="submit">Remove</button>
+        </form>
+      </div>
+    </div>
+  <% }) %>
+</body>
+</html>

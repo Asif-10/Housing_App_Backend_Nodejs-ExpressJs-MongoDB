@@ -1,0 +1,96 @@
+<%- include('../partials/head')%>
+
+<style>
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f5f7fa;
+    padding: 30px;
+    margin: 0;
+  }
+
+  h1 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 30px;
+  }
+
+  .home-form-wrapper form {
+    max-width: 600px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+
+  .home-form-wrapper input[type="text"],
+  .home-form-wrapper input[type="number"],
+  .home-form-wrapper input[type="file"],
+  .home-form-wrapper textarea {
+    width: 100%;
+    padding: 12px 15px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+    box-sizing: border-box;
+  }
+
+  .home-form-wrapper input[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    background-color: #27ae60;
+    color: white;
+    font-size: 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+
+  .home-form-wrapper input[type="submit"]:hover {
+    background-color: #219150;
+  }
+
+  .home-form-wrapper input::placeholder {
+    color: #999;
+  }
+</style>
+</head>
+<body>
+  <%- include('../partials/nav')%>
+
+  <h1><%= editing ? "Edit Your Home" : "Register Your Home on AirBNB" %></h1>
+
+  <div class="home-form-wrapper">
+    <form action="/host/<%= editing ? "edit-home" : "add-home" %>" method="POST" enctype="multipart/form-data">
+      <!-- Hidden ID for edit mode -->
+      <input type="hidden" name="id" value="<%= editing ? home._id : '' %>" />
+
+      <input type="text" name="houseName"
+        value="<%= editing ? home.houseName : '' %>"
+        placeholder="Enter your house name" required />
+
+      <input type="text" name="price"
+        value="<%= editing ? home.price : '' %>"
+        placeholder="Price Per Night" required />
+
+      <input type="text" name="location"
+        value="<%= editing ? home.location : '' %>"
+        placeholder="Enter the location" required />
+
+      <input type="text" name="rating"
+        value="<%= editing ? home.rating : '' %>"
+        placeholder="Rating" required />
+
+      <input type="file" name="photo" accept="image/*" />
+
+      <input type="text" name="description"
+        value="<%= editing ? home.description : '' %>"
+        placeholder="Short description" />
+
+      <input type="submit" value="<%= editing ? 'Update Home' : 'Add Home' %>" />
+    </form>
+  </div>
+</body>
+</html>

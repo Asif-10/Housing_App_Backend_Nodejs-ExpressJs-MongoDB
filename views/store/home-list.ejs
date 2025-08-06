@@ -1,0 +1,100 @@
+<%- include('../partials/head')%>
+
+<style>
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f4f6f9;
+    margin: 0;
+    padding: 40px;
+  }
+
+  h1 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 40px;
+  }
+
+  .home-listing-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    padding: 20px;
+    margin: 30px auto;
+    max-width: 700px;
+  }
+
+  .home-listing-card img {
+    width: 100%;
+    max-height: 300px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-top: 10px;
+  }
+
+  .home-listing-card h2 {
+    color: #34495e;
+    margin-top: 0;
+  }
+
+  .home-listing-details p {
+    margin: 6px 0;
+    color: #555;
+  }
+
+  .home-listing-actions {
+    margin-top: 15px;
+  }
+
+  .home-listing-actions a {
+    display: inline-block;
+    text-decoration: none;
+    background-color: #3498db;
+    color: #fff;
+    padding: 10px 14px;
+    border-radius: 6px;
+    transition: background-color 0.3s;
+    font-size: 14px;
+  }
+
+  .home-listing-actions a:hover {
+    background-color: #2980b9;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+</style>
+</head>
+<body>
+  <%- include('../partials/nav')%>
+
+  <h1>Welcome to AirBNB!</h1>
+  <h1>Here Are Our Registered Homes</h1>
+
+  <ul>
+    <% registeredHomes.map((e) => { %>
+      <li>
+        <div class="home-listing-card">
+          <h2><%= e.houseName %></h2>
+          <div class="home-listing-details">
+            <p><strong>Price:</strong> $<%= e.price %></p>
+            <p><strong>Rating:</strong> <%= e.rating %> ⭐</p>
+            <p><strong>Location:</strong> <%= e.location %></p>
+          </div>
+
+          <% if (e.photo) { %>
+            <img src="<%= e.photo %>" alt="Home Image">
+          <% } %>
+
+          <div class="home-listing-actions">
+            <a href="/homes/<%= e._id %>">View Details</a>
+          </div>
+
+          <%- include('../partials/favourite', { home: e }) %>
+        </div>
+      </li>
+    <% }) %>
+  </ul>
+</body>
+</html>

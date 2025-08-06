@@ -1,0 +1,73 @@
+<%- include('../partials/head') %>
+
+<style>
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f7f9fc;
+    margin: 0;
+    padding: 40px;
+  }
+
+  h1 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 30px;
+  }
+
+  .home-detail-card {
+    max-width: 700px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    padding: 25px;
+  }
+
+  .home-detail-card img {
+    width: 100%;
+    max-height: 350px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-top: 15px;
+  }
+
+  .home-detail-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .home-detail-card li {
+    padding: 8px 0;
+    color: #555;
+    font-size: 16px;
+    border-bottom: 1px solid #eee;
+  }
+
+  .home-detail-card li:last-child {
+    border-bottom: none;
+  }
+
+</style>
+</head>
+<body>
+
+  <h1>This is the Home Details Page</h1>
+
+  <div class="home-detail-card">
+    <ul>
+      <li><strong>House Name:</strong> <%= home.houseName %></li>
+      <li><strong>Price:</strong> $<%= home.price %></li>
+      <li><strong>Rating:</strong> <%= home.rating %> ⭐</li>
+      <li><strong>Location:</strong> <%= home.location %></li>
+    </ul>
+
+    <% if (home.photo) { %>
+      <img src="<%= home.photo %>" alt="Home Image">
+    <% } %>
+  </div>
+
+  <%- include('../partials/favourite', { home: home }) %>
+
+</body>
+</html>

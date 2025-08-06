@@ -1,0 +1,125 @@
+<%- include('../partials/head') %>
+
+<style>
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f2f5f9;
+    margin: 0;
+    padding: 40px;
+  }
+
+  h1 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 30px;
+  }
+
+  .signup-form {
+    max-width: 600px;
+    margin: 0 auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .signup-form input[type="text"],
+  .signup-form input[type="email"],
+  .signup-form input[type="password"] {
+    width: 100%;
+    padding: 12px 15px;
+    margin: 12px 0;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+  }
+
+  .signup-form input::placeholder {
+    color: #999;
+  }
+
+  .signup-form label {
+    font-size: 15px;
+    color: #333;
+    margin-right: 12px;
+  }
+
+  .signup-form input[type="radio"],
+  .signup-form input[type="checkbox"] {
+    margin-right: 8px;
+  }
+
+  .signup-form input[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    background-color: #27ae60;
+    color: white;
+    font-size: 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 15px;
+  }
+
+  .signup-form input[type="submit"]:hover {
+    background-color: #1e874b;
+  }
+
+  .signup-form p {
+    font-weight: bold;
+    color: #555;
+    margin-bottom: 8px;
+  }
+
+  .error-box {
+    background-color: #fce4e4;
+    color: #c0392b;
+    padding: 10px 14px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    font-size: 14px;
+  }
+</style>
+
+</head>
+<body>
+  <%- include('../partials/nav') %>
+
+  <h1>Register as a New User</h1>
+
+  <form class="signup-form" action="/signup" method="post">
+    <%- include('../partials/errors') %>
+
+    <input type="text" name="firstName" placeholder="Enter First Name" value="<%= oldInput.firstName ? oldInput.firstName : '' %>" />
+
+    <input type="text" name="lastName" placeholder="Enter your Last Name" value="<%= oldInput.lastName ? oldInput.lastName : '' %>" />
+
+    <input type="email" name="email" placeholder="Enter your email" value="<%= oldInput.email ? oldInput.email : '' %>" />
+
+    <input type="password" name="password" placeholder="Enter your password" />
+
+    <input type="password" name="confirmPassword" placeholder="Confirm your password" />
+
+    <p>User Type</p>
+    <label>
+      <input type="radio" name="userType" value="guest" id="guest" <%= oldInput.userType === "guest" ? 'checked' : '' %> />
+      Guest
+    </label>
+    <label>
+      <input type="radio" name="userType" value="host" id="host" <%= oldInput.userType === "host" ? 'checked' : '' %> />
+      Host
+    </label>
+
+    <br><br>
+
+    <label>
+      <input type="checkbox" name="terms" id="terms" />
+      I agree to the terms and conditions
+    </label>
+
+    <input type="submit" value="Register" />
+  </form>
+</body>
+</html>

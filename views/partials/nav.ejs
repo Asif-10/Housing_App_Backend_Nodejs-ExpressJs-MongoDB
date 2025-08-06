@@ -1,0 +1,94 @@
+<header>
+  <style>
+    header {
+      background-color: #2c3e50;
+      padding: 15px 30px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav li {
+      margin: 0 10px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #ecf0f1;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 5px;
+      transition: background-color 0.3s;
+    }
+
+    nav a:hover {
+      background-color: #34495e;
+    }
+
+    nav form {
+      display: inline;
+    }
+
+    nav button {
+      background-color: #e74c3c;
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      font-size: 14px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    nav button:hover {
+      background-color: #c0392b;
+    }
+
+    @media (max-width: 768px) {
+      nav ul {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      nav li {
+        margin-bottom: 10px;
+      }
+    }
+  </style>
+
+  <nav>
+    <ul>
+      <li>
+        <a href="/">AirBNB</a>
+      </li>
+
+      <% if (isLoggedIn) { %>
+        <% if (user && user.userType === "guest") { %>
+          <li><a href="/bookings">Bookings</a></li>
+          <li><a href="/homes">Homes-List</a></li>
+          <li><a href="/favourites">Favourites</a></li>
+        <% } else if (user && user.userType === "host") { %>
+          <li><a href="/host/host-home-list">Host Homes</a></li>
+          <li><a href="/host/add-home">Add Home</a></li>
+        <% } %>
+
+        <li>
+          <form action="/logout" method="post">
+            <button type="submit">Logout</button>
+          </form>
+        </li>
+      <% } else { %>
+        <li><a href="/signup">Sign Up</a></li>
+        <li><a href="/login">Login</a></li>
+      <% } %>
+    </ul>
+  </nav>
+</header>

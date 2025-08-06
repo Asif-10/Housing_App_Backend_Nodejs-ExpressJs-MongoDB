@@ -1,0 +1,97 @@
+<%- include('../partials/head')%>
+
+<style>
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f2f5f9;
+    margin: 0;
+    padding: 40px;
+  }
+
+  h1 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 30px;
+  }
+
+  .home-index-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    padding: 25px;
+    margin: 30px auto;
+    max-width: 700px;
+    line-height: 1.6;
+  }
+
+  .home-index-card img {
+    width: 100%;
+    max-height: 300px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-top: 10px;
+  }
+
+  .home-index-card h2 {
+    margin-top: 0;
+    color: #34495e;
+  }
+
+  .home-index-details p {
+    margin: 6px 0;
+    color: #555;
+  }
+
+  .home-index-actions {
+    margin-top: 20px;
+  }
+
+  .home-index-actions button {
+    background-color: #27ae60;
+    color: white;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+
+  .home-index-actions button:hover {
+    background-color: #1e874b;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+
+</style>
+</head>
+<body>
+  <%- include('../partials/nav')%>
+
+  <h1>Welcome to AirBNB!</h1>
+  <h1>Explore Our Homes</h1>
+
+  <ul>
+    <% registeredHomes.map((e) => { %>
+      <li>
+        <div class="home-index-card">
+          <h2><%= e.houseName %></h2>
+
+          <div class="home-index-details">
+            <p><strong>Price:</strong> $<%= e.price %></p>
+            <p><strong>Rating:</strong> <%= e.rating %> ⭐</p>
+            <p><strong>Location:</strong> <%= e.location %></p>
+          </div>
+
+          <% if (e.photo) { %>
+            <img src="<%= e.photo %>" alt="Home Image">
+          <% } %>
+        </div>
+      </li>
+    <% }) %>
+  </ul>
+</body>
+</html>

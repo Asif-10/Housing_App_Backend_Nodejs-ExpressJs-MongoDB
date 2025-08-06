@@ -1,0 +1,94 @@
+<%- include('../partials/head')%>
+
+<style>
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f2f5f9;
+    margin: 0;
+    padding: 40px;
+  }
+
+  h1 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 30px;
+  }
+
+  .login-form {
+    max-width: 500px;
+    margin: 0 auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+
+  .login-form input[type="email"],
+  .login-form input[type="password"] {
+    width: 100%;
+    padding: 12px 15px;
+    margin: 12px 0;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+  }
+
+  .login-form input::placeholder {
+    color: #999;
+  }
+
+  .login-form input[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    background-color: #3498db;
+    color: white;
+    font-size: 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+
+  .login-form input[type="submit"]:hover {
+    background-color: #2980b9;
+  }
+
+  .error-box {
+    background-color: #fce4e4;
+    color: #c0392b;
+    padding: 10px 14px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+  <%- include('../partials/nav')%>
+
+  <h1>Login to Your Account</h1>
+
+  <form class="login-form" action="/login" method="post">
+    <!-- Errors Partial (should output with appropriate formatting) -->
+    <%- include('../partials/errors') %>
+
+    <input
+      type="email"
+      name="email"
+      placeholder="Enter your Email"
+      value="<%= oldInput.email ? oldInput.email : '' %>"
+      required
+    />
+
+    <input
+      type="password"
+      name="password"
+      placeholder="Enter your password"
+      required
+    />
+
+    <input type="submit" value="Sign In" />
+  </form>
+</body>
+</html>
